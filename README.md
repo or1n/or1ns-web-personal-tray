@@ -18,3 +18,9 @@ The Windows tray icon and the one local server for the personal apps: everything
 - The tray program itself is shared with the MSClassic tray: [or1ns-web-shared](https://github.com/or1n/or1ns-web-shared) (`tray/`). Install with `shared\tray\publish.ps1 -Only personal`.
 
 Run without the tray: `node server.mjs` (needs Node 22 or newer).
+
+## Tests
+`node scripts/test-all.mjs` from `web-apps` (includes `shared/node/suite-server.test.mjs`, which covers the mounting).
+
+## Security
+Listens on 127.0.0.1:8780 only. Each app keeps its own write header and the shared guard runs first. See `SECURITY.md` in the umbrella repo.
