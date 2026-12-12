@@ -15,7 +15,7 @@ const APPS = [
   { prefix: "planner", file: "../planner/server.mjs" },
   { prefix: "resume", file: "../../work/cv/server.mjs" },
   { prefix: "invoices", file: "../../work/invoices/server.mjs" },
-  { prefix: "splitter", file: "../reiskas/server.mjs" },
+  { prefix: "splitter", file: "../splitter/server.mjs" },
 ];
 for (const a of APPS) { a.handler = (await import(a.file)).handler; a.refererApi = true; }
 const planner = APPS[0].handler;
