@@ -3,6 +3,8 @@
 // Pages ask for "/api/..." without a prefix; the page they come from (the Referer) says which app answers.
 // One origin also means one localStorage and one cookie jar: theme, language and layout are shared by every app.
 import { createServer } from "node:http";
+import { shield } from "../../shared/node/guard.mjs";
+import { isSharedAsset } from "../../shared/node/http.mjs";
 import { readFile } from "node:fs/promises";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -39,6 +41,7 @@ function sameOriginReferrer(res) {
 
 createServer(async (req, res) => {
   sameOriginReferrer(res);
+  if (shield(req, res)) return;   // the same privacy headers, script policy and rate limit as every app, also for /shared/ files
   const url = new URL(req.url, `http://127.0.0.1:${PORT}`);
   const path = url.pathname;
   if (path === "/favicon.ico") { res.writeHead(204); return res.end(); }
@@ -53,9 +56,9 @@ createServer(async (req, res) => {
   if (hit && !path.startsWith("/shared/")) return hit.app.handler(req, res);  // /api/... from an app page
   if (path.startsWith("/shared/")) {                                          // the shared design, scripts, app list and icons
     const rel = decodeURIComponent(path.slice("/shared/".length));
-    if (!/^(design|js|assets)\/[\w./-]+$/.test(rel) && rel !== "apps.json" || rel.includes("..")) { res.writeHead(403); return res.end(); }
+    if (!isSharedAsset(rel) && rel !== "apps.json") { res.writeHead(403); return res.end(); }
     const type = { css: "text/css", mjs: "text/javascript", js: "text/javascript", json: "application/json", png: "image/png", svg: "image/svg+xml", woff2: "font/woff2", ico: "image/x-icon" }[rel.split(".").pop()] || "application/octet-stream";
-    try { const body = await readFile(join(SHARED, rel)); res.writeHead(200, { "Content-Type": type + (/^text|json/.test(type) ? "; charset=utf-8" : ""), "Cache-Control": "no-cache" }); return res.end(body); }
+    try { const body = await readFile(join(SHARED, rel)); res.writeHead(200, { "Content-Type": type + (/^text|json/.test(type) ? "; charset=utf-8" : ""), "Cache-Control": "no-cache", "X-Content-Type-Options": "nosniff" }); return res.end(body); }
     catch { res.writeHead(404); return res.end(); }
   }
   if (path.startsWith("/api/feed/") || path === "/api/calendar.ics") return byPrefix.get("planner").handler(req, res);   // calendar subscriptions have no page
