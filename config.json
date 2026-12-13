@@ -3,12 +3,13 @@
   "icon": "personal.ico",
   "servers": [
     { "id": "personal", "name": "Personal apps", "folder": ".", "script": "server.mjs", "port": 8780,
-      "watch": [".", "../planner", "../splitter", "../../work/cv", "../../work/invoices"],
+      "watch": [".", "../planner", "../splitter", "../resume", "../invoices", "../app-inventory/server"],
       "pages": [
         { "name": "Planner", "url": "http://127.0.0.1:8780/planner/" },
         { "name": "Resume Builder", "url": "http://127.0.0.1:8780/resume/" },
         { "name": "Invoices and Quotes", "url": "http://127.0.0.1:8780/invoices/" },
-        { "name": "Expense Splitter", "url": "http://127.0.0.1:8780/splitter/" }
+        { "name": "Expense Splitter", "url": "http://127.0.0.1:8780/splitter/" },
+        { "name": "App Inventory", "url": "http://127.0.0.1:8780/app-inventory/" }
       ] }
   ]
 }
