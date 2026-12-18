@@ -12,15 +12,16 @@ The Windows tray icon and the one local server for the personal apps: everything
 | `/resume/` | Resume Builder |
 | `/invoices/` | Invoices and Quotes |
 | `/splitter/` | Expense Splitter |
+| `/app-inventory/` | App Inventory |
 
-- `server.mjs` mounts each app's own server under its folder name. One origin means one theme, one language and one layout for every personal app.
-- `config.json` is what the tray starts and watches; a change in an app's files restarts the server.
-- The tray program itself is shared with the MSClassic tray: [or1ns-web-shared](https://github.com/or1n/or1ns-web-shared) (`tray/`). Install with `shared\tray\publish.ps1 -Only personal`.
-
-Run without the tray: `node server.mjs` (needs Node 22 or newer).
+## What is different in this repo
+- **One origin for five apps.** `server.mjs` imports each app's `handler` and mounts it under its folder name through `createSuite` in `shared/node/suite-server.mjs`. One origin means one theme, language and layout store for every personal app, and one log (`data/logs/personal-YYYY-MM-DD.jsonl`, readable at `/api/log`).
+- **Apps ask for `/api/...` with no prefix.** The same-origin Referer says which app answers (`refererApi`). Calendar feeds have no page, so `/api/feed/*` and `/api/calendar.ics` fall through to the planner.
+- **`config.json` drives the tray**: what to start, which folders to watch (a change restarts the server) and the page list for the menu. The tray program itself is shared with the MSClassic tray (`shared/tray/`, C#); install with `shared\tray\publish.ps1 -Only personal`.
+- No packages and no `package.json`; Node 22 or newer. Run without the tray: `node server.mjs`.
 
 ## Tests
 `node scripts/test-all.mjs` from `web-apps` (includes `shared/node/suite-server.test.mjs`, which covers the mounting).
 
 ## Security
-Listens on 127.0.0.1:8780 only. Each app keeps its own write header and the shared guard runs first. See `SECURITY.md` in the umbrella repo.
+Listens on 127.0.0.1:8780 only. The shared guard runs first and each app keeps its own write header. See `SECURITY.md` in the umbrella repo.
