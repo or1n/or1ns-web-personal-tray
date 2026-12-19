@@ -44,6 +44,18 @@ The Windows tray icon and the one local server for the personal apps: everything
 | `/splitter/` | Expense Splitter |
 | `/app-inventory/` | App Inventory |
 
+## Features
+
+### One server for five apps
+- Planner, Resume Builder, Invoices, Expense Splitter and App Inventory all run on one address.
+- One theme, language and layout store shared by every personal app.
+- One log you can read at `/api/log`.
+
+### Tray menu
+- Starts, stops and watches the personal server.
+- Restarts it when a watched folder changes.
+- Lists the app pages so you can open them from the menu.
+
 ## How it works and how it is coded
 - **One origin for five apps.** `server.mjs` imports each app's `handler` and mounts it under its folder name through `createSuite` in `shared/node/suite-server.mjs`. One origin means one theme, language and layout store for every personal app, and one log (`data/logs/personal-YYYY-MM-DD.jsonl`, readable at `/api/log`).
 - **Apps ask for `/api/...` with no prefix.** The same-origin Referer says which app answers (`refererApi`). Calendar feeds have no page, so `/api/feed/*` and `/api/calendar.ics` fall through to the planner.
