@@ -21,16 +21,7 @@
 
 ![How the tray works](docs/diagrams/how-it-works.svg)
 
-### Screenshots
-
-| Screenshot (planned) | File | What it shows |
-| --- | --- | --- |
-| 01-menu | `docs/screenshots/01-menu.png` | Tray menu |
-
-Dark theme, transparent PNG, one isolated element, rounded corners, tight crop; one light-theme shot per repo.
-<!-- screenshot slot: uncomment when the files exist
-![01-menu.png](docs/screenshots/01-menu.png)
--->
+<img src="docs/screenshots/01-menu.png" alt="The Personal tray menu" width="359">
 
 <!-- showcase:end -->
 
@@ -52,6 +43,10 @@ The Windows tray icon and the one local server for the personal apps: everything
 - One log you can read at `/api/log`.
 
 ### Tray menu
+The menu starts, stops and watches the personal server, restarts it when a watched folder changes, and lists the app pages.
+
+<img src="docs/screenshots/01-menu.png" width="359" alt="Tray menu">
+
 - Starts, stops and watches the personal server.
 - Restarts it when a watched folder changes.
 - Lists the app pages so you can open them from the menu.
