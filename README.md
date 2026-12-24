@@ -2,7 +2,7 @@
 
 **One local server and a Windows tray icon for the personal apps**
 
-![Node 26](https://img.shields.io/badge/Node_26-5FA04E?style=flat-square&logo=nodedotjs&logoColor=white) ![C#](https://img.shields.io/badge/C#-512BD4?style=flat-square&logo=dotnet&logoColor=white) ![no build step](https://img.shields.io/badge/no_build_step-555555?style=flat-square) [![Attribution License](https://img.shields.io/badge/licence-Attribution-blue?style=flat-square)](LICENSE)
+![Node 26](https://img.shields.io/badge/Node_26-5FA04E?style=flat-square&logo=nodedotjs&logoColor=white) ![C#](https://img.shields.io/badge/C#-512BD4?style=flat-square&logo=dotnet&logoColor=white) ![no build step](https://img.shields.io/badge/no_build_step-555555?style=flat-square) [![Apache 2.0](https://img.shields.io/badge/licence-Apache_2.0-blue?style=flat-square)](LICENSE)
 
 [What it does](#what-it-does) · [Features](#features) · [How it is built](#how-it-is-built) · [Run](#run) · [Security](#security) · [Credits](#credits-and-licence)
 
@@ -17,8 +17,8 @@
 
 | Feature | What you get |
 | --- | --- |
-| **One server for five apps** | Planner, Resume Builder, Invoices, Expense Splitter and App Inventory all run on one address.; One theme, language and layout store shared by every personal app.; One log you can read at `/api/log`. |
-| **Tray menu** | The menu starts, stops and watches the personal server, restarts it when a watched folder changes, and lists the app pages.; Starts, stops and watches the personal server.; Restarts it when a watched folder changes.; Lists the app. |
+| **One server for six apps** | All apps on one address with one theme, language, layout store and log (`/api/log`). |
+| **Tray menu** | Start, stop and watch the server, restart it when a watched folder changes, open the app pages. |
 
 <details>
 <summary><b>Feature screenshots (1)</b></summary>
@@ -78,7 +78,7 @@ Report a problem privately through this repository's GitHub security advisories.
 
 ## Credits and licence
 
-Code and design by or1n. Licensed under the [Attribution License](LICENSE); third-party material is listed in [CREDITS.md](CREDITS.md).
+Code and design by or1n, under the [Apache License 2.0](LICENSE) ([NOTICE](NOTICE)). Third-party material is listed in [CREDITS.md](CREDITS.md) and keeps its own terms.
 
 <!-- shared:begin -->
 > [!NOTE]
