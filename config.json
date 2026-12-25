@@ -17,13 +17,15 @@
         "../app-inventory",
         "../home-inventory",
         "../finance",
+        "../bookkeeping",
         "../../shared/node",
         "../../shared/js/i18n-app.mjs",
         "../../shared/js/i18n.mjs",
         "../../shared/js/i18n-dom.mjs",
         "../../shared/js/suite-prefs.mjs",
         "../../shared/js/suite-config.mjs",
-        "../../shared/js/i18n-shell.mjs"
+        "../../shared/js/i18n-shell.mjs",
+        "../../shared/js/money.mjs"
       ],
       "clientOnly": [
         "**/js/app.mjs",
@@ -36,9 +38,6 @@
         "**/resume/js/render.mjs",
         "**/resume/js/seed.mjs",
         "**/resume/js/store.mjs",
-        "**/invoices/js/i18n.mjs",
-        "**/invoices/js/i18n-strings.mjs",
-        "**/invoices/js/calc.mjs",
         "**/invoices/js/render.mjs",
         "**/invoices/js/store.mjs",
         "**/splitter/js/i18n.mjs",
@@ -50,7 +49,8 @@
         "**/home-inventory/js/**",
         "**/finance/js/i18n*.mjs",
         "**/finance/js/ctx.mjs",
-        "**/finance/js/format.mjs"
+        "**/finance/js/format.mjs",
+        "**/bookkeeping/js/**"
       ],
       "pages": [
         {
@@ -80,6 +80,10 @@
         {
           "name": "Finance",
           "url": "http://127.0.0.1:8780/finance/"
+        },
+        {
+          "name": "Bookkeeping",
+          "url": "http://127.0.0.1:8780/bookkeeping/"
         }
       ]
     }

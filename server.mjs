@@ -1,5 +1,5 @@
 // One port for every personal app: http://127.0.0.1:8780/
-//   /planner/  /resume/  /invoices/  /splitter/  /app-inventory/  /home-inventory/   each app's own server code, mounted under its folder name.
+//   /planner/  /resume/  /invoices/  /splitter/  /app-inventory/  /home-inventory/  /finance/  /bookkeeping/   each app's own server code, mounted under its folder name.
 // The shared suite server (shared/node/suite-server.mjs) does the guard, script policy, write check, shared files and the log
 // (data/logs/personal-YYYY-MM-DD.jsonl, readable at /api/log); the same rules as the MSClassic hub.
 // Pages ask for "/api/..." without a prefix; the page they come from (the Referer, same origin only) says which app answers.
@@ -20,6 +20,7 @@ const APPS = [
   { prefix: "app-inventory", file: "../app-inventory/server.mjs" },
   { prefix: "home-inventory", file: "../home-inventory/server.mjs" },
   { prefix: "finance", file: "../finance/server.mjs" },
+  { prefix: "bookkeeping", file: "../bookkeeping/server.mjs" },
 ];
 for (const a of APPS) Object.assign(a, await loadApp(a.prefix, () => import(a.file)), { refererApi: true });
 const planner = APPS[0].handler;
