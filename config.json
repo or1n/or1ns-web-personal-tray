@@ -16,6 +16,7 @@
         "../invoices",
         "../app-inventory",
         "../home-inventory",
+        "../finance",
         "../../shared/node",
         "../../shared/js/i18n-app.mjs",
         "../../shared/js/i18n.mjs",
@@ -29,6 +30,7 @@
         "**/js/app-*.mjs",
         "**/planner/js/i18n.mjs",
         "**/planner/js/i18n-strings.mjs",
+        "**/planner/js/i18n-strings-nl.mjs",
         "**/resume/js/i18n.mjs",
         "**/resume/js/i18n-strings.mjs",
         "**/resume/js/render.mjs",
@@ -45,7 +47,10 @@
         "**/app-inventory/js/export.mjs",
         "**/app-inventory/js/model.mjs",
         "**/app-inventory/js/ui/**",
-        "**/home-inventory/js/**"
+        "**/home-inventory/js/**",
+        "**/finance/js/i18n*.mjs",
+        "**/finance/js/ctx.mjs",
+        "**/finance/js/format.mjs"
       ],
       "pages": [
         {
@@ -71,6 +76,10 @@
         {
           "name": "Home Inventory",
           "url": "http://127.0.0.1:8780/home-inventory/"
+        },
+        {
+          "name": "Finance",
+          "url": "http://127.0.0.1:8780/finance/"
         }
       ]
     }

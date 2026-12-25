@@ -19,6 +19,7 @@ const APPS = [
   { prefix: "splitter", file: "../splitter/server.mjs" },
   { prefix: "app-inventory", file: "../app-inventory/server.mjs" },
   { prefix: "home-inventory", file: "../home-inventory/server.mjs" },
+  { prefix: "finance", file: "../finance/server.mjs" },
 ];
 for (const a of APPS) Object.assign(a, await loadApp(a.prefix, () => import(a.file)), { refererApi: true });
 const planner = APPS[0].handler;
