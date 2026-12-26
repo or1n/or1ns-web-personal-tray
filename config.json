@@ -25,7 +25,10 @@
         "../../shared/js/suite-prefs.mjs",
         "../../shared/js/suite-config.mjs",
         "../../shared/js/i18n-shell.mjs",
-        "../../shared/js/money.mjs"
+        "../../shared/js/money.mjs",
+        "../../shared/js/dxf.mjs",
+        "../../shared/js/floorplan-build.mjs",
+        "../../shared/js/floorplan-3d.mjs"
       ],
       "clientOnly": [
         "**/js/app.mjs",
