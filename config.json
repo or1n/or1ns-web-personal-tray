@@ -28,7 +28,13 @@
         "../../shared/js/money.mjs",
         "../../shared/js/dxf.mjs",
         "../../shared/js/floorplan-build.mjs",
-        "../../shared/js/floorplan-3d.mjs"
+        "../../shared/js/floorplan-3d.mjs",
+        "../../shared/js/floorplan-furniture.mjs",
+        "../../shared/js/furniture-models.mjs",
+        "../../shared/js/furniture-kit.mjs",
+        "../../shared/js/furniture-kitchen.mjs",
+        "../../shared/js/furniture-bath.mjs",
+        "../../shared/js/furniture-living.mjs"
       ],
       "clientOnly": [
         "**/js/app.mjs",
