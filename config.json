@@ -18,7 +18,9 @@
         "../home-inventory",
         "../finance",
         "../bookkeeping",
+        "../documents",
         "../../shared/node",
+        "../../shared/js/csv.mjs",
         "../../shared/js/i18n-app.mjs",
         "../../shared/js/i18n.mjs",
         "../../shared/js/i18n-dom.mjs",
@@ -60,7 +62,8 @@
         "**/finance/js/i18n*.mjs",
         "**/finance/js/ctx.mjs",
         "**/finance/js/format.mjs",
-        "**/bookkeeping/js/**"
+        "**/bookkeeping/js/**",
+        "**/documents/js/**"
       ],
       "pages": [
         {
@@ -94,6 +97,10 @@
         {
           "name": "Bookkeeping",
           "url": "http://127.0.0.1:8780/bookkeeping/"
+        },
+        {
+          "name": "Documents",
+          "url": "http://127.0.0.1:8780/documents/"
         }
       ]
     }

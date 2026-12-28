@@ -6,7 +6,7 @@
 
 [What it does](#what-it-does) · [Features](#features) · [How it is built](#how-it-is-built) · [Run](#run) · [Security](#security) · [Credits](#credits-and-licence)
 
-<img src="docs/screenshots/01-menu.png" width="260" alt="Personal Tray">
+<img src="docs/screenshots/01-menu.png" width="134" alt="Personal Tray">
 
 ## What it does
 
@@ -17,18 +17,14 @@
 
 | Feature | What you get |
 | --- | --- |
-| **One server for six apps** | All apps on one address with one theme, language, layout store and log (`/api/log`). |
+| **One server for eight apps** | All apps on one address with one theme, language, layout store and log (`/api/log`). |
 | **Tray menu** | Start, stop and watch the server, restart it when a watched folder changes, open the app pages. |
 
-<details>
-<summary><b>Feature screenshots (1)</b></summary>
-<br>
+### Feature screenshots
 
 **Tray menu**
 
-<img src="docs/screenshots/01-menu.png" width="260" alt="Tray menu">
-
-</details>
+<img src="docs/screenshots/01-menu.png" width="134" alt="Tray menu">
 
 ## How it is built
 
@@ -42,16 +38,12 @@
 | **Safety** | Listens on 127.0.0.1 only; shared guard first, then each app's own write header |
 | **Quality** | `node:test` files next to the code; type check, lint, raw-HTML and secret scan before every release |
 
-<details>
-<summary><b>Coding notes</b></summary>
-<br>
+### Coding notes
 
-- **One origin for six apps.** `server.mjs` imports each app's `handler` and mounts it under its folder name through `createSuite` in `shared/node/suite-server.mjs`. One origin means one theme, language and layout store for every personal app, and one log (`data/logs/personal-YYYY-MM-DD.jsonl`, readable at `/api/log`).
+- **One origin for eight apps.** `server.mjs` imports each app's `handler` and mounts it under its folder name through `createSuite` in `shared/node/suite-server.mjs`. One origin means one theme, language and layout store for every personal app, and one log (`data/logs/personal-YYYY-MM-DD.jsonl`, readable at `/api/log`).
 - **Apps ask for `/api/...` with no prefix.** The same-origin Referer says which app answers (`refererApi`). Calendar feeds have no page, so `/api/feed/*` and `/api/calendar.ics` fall through to the planner.
 - **`config.json` drives the tray**: what to start, which folders to watch (a change restarts the server) and the page list for the menu. The tray program itself is shared with the MSClassic tray (`shared/tray/`, C#); install with `shared\tray\publish.ps1 -Only personal`.
 - No packages and no `package.json`; Node 26. Run without the tray: `node server.mjs`.
-
-</details>
 
 ## Run
 
