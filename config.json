@@ -16,6 +16,7 @@
         "../invoices",
         "../app-inventory",
         "../home-inventory",
+        "../hub",
         "../workshop",
         "../finance",
         "../bookkeeping",
