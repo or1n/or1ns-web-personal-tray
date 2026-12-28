@@ -1,6 +1,6 @@
 # Personal Tray
 
-**One local server and a Windows tray icon for the personal apps**
+**Windows tray that starts, stops and watches the local server**
 
 ![Node 26](https://img.shields.io/badge/Node_26-5FA04E?style=flat-square&logo=nodedotjs&logoColor=white) ![C#](https://img.shields.io/badge/C%23-512BD4?style=flat-square&logo=dotnet&logoColor=white) ![no build step](https://img.shields.io/badge/no_build_step-555555?style=flat-square) [![Apache 2.0](https://img.shields.io/badge/licence-Apache_2.0-blue?style=flat-square)](LICENSE)
 
@@ -33,7 +33,7 @@
 | Layer | How |
 | --- | --- |
 | **Tray** | One shared C# / WinUI 3 program (`shared/tray`), configured by `config.json` |
-| **Back end** | `server.mjs` mounts each app's handler with `createSuite` on port 8780 |
+| **Back end** | `server.mjs` mounts each app's handler with `createSuite` on localhost |
 | **Data** | Each app keeps its own files; one request log for the suite |
 | **Safety** | Listens on 127.0.0.1 only; shared guard first, then each app's own write header |
 | **Quality** | `node:test` files next to the code; type check, lint, raw-HTML and secret scan before every release |
@@ -55,6 +55,8 @@ shared\tray\publish.ps1 -Only personal
 ```powershell
 node personal/tray/server.mjs
 ```
+
+Default ports are in `shared/apps.json`. A different port can be set from the tray menu "Port: ... (change...)" and is saved as `ports.json` in the user data folder. The Chrome extension only reaches the hub on the default port unless its `manifest.json` entries are edited; other trays need a restart after a change.
 
 ## Security
 
