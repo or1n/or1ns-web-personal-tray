@@ -16,7 +16,7 @@
         "../invoices",
         "../app-inventory",
         "../home-inventory",
-        "../maker",
+        "../workshop",
         "../finance",
         "../bookkeeping",
         "../documents",
@@ -61,7 +61,7 @@
         "**/app-inventory/js/model.mjs",
         "**/app-inventory/js/ui/**",
         "**/home-inventory/js/**",
-        "**/maker/js/**",
+        "**/workshop/js/**",
         "**/finance/js/i18n*.mjs",
         "**/finance/js/ctx.mjs",
         "**/finance/js/format.mjs",
@@ -94,8 +94,8 @@
           "url": "http://127.0.0.1:8780/home-inventory/"
         },
         {
-          "name": "Maker",
-          "url": "http://127.0.0.1:8780/maker/"
+          "name": "Workshop",
+          "url": "http://127.0.0.1:8780/workshop/"
         },
         {
           "name": "Finance",
