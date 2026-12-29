@@ -10,17 +10,17 @@
       "port": 8780,
       "watch": [
         ".",
-        "../planner",
-        "../splitter",
-        "../resume",
-        "../invoices",
-        "../app-inventory",
-        "../home-inventory",
+        "../../apps/planner",
+        "../../apps/splitter",
+        "../../apps/resume",
+        "../../mono-backoffice/apps/invoices/js",
+        "../../apps/app-inventory",
+        "../../apps/home-inventory",
         "../hub",
-        "../workshop",
-        "../finance",
-        "../bookkeeping",
-        "../documents",
+        "../../apps/workshop",
+        "../../apps/finance",
+        "../../apps/bookkeeping",
+        "../../apps/documents",
         "../../shared/node",
         "../../shared/js/csv.mjs",
         "../../shared/js/i18n-app.mjs",
@@ -53,8 +53,6 @@
         "**/resume/js/render.mjs",
         "**/resume/js/seed.mjs",
         "**/resume/js/store.mjs",
-        "**/invoices/js/render.mjs",
-        "**/invoices/js/store.mjs",
         "**/splitter/js/i18n.mjs",
         "**/splitter/js/i18n-strings.mjs",
         "**/splitter/js/calc.mjs",
@@ -77,10 +75,6 @@
         {
           "name": "Resume Builder",
           "url": "http://127.0.0.1:8780/resume/"
-        },
-        {
-          "name": "Invoices",
-          "url": "http://127.0.0.1:8780/invoices/"
         },
         {
           "name": "Expense Splitter",
@@ -109,6 +103,10 @@
         {
           "name": "Documents",
           "url": "http://127.0.0.1:8780/documents/"
+        },
+        {
+          "name": "Health",
+          "url": "http://127.0.0.1:8780/health/"
         }
       ]
     }

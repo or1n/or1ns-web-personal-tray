@@ -1,6 +1,6 @@
 @echo off
 title Personal suite (port 8780)
-rem Starts the one Personal server: /planner/ /resume/ /invoices/ /splitter/ /app-inventory/ /home-inventory/ on http://127.0.0.1:8780. Close the window to stop it.
+rem Starts the one Personal server: /planner/ /resume/ /splitter/ /app-inventory/ /home-inventory/ on http://127.0.0.1:8780. Close the window to stop it.
 rem Argument: the page folder to open once the server answers, or /noopen.
 cd /d "%~dp0"
 set "PAGE=%~1"
