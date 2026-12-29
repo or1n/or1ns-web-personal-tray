@@ -30,6 +30,8 @@
         "../../shared/js/suite-config.mjs",
         "../../shared/js/i18n-shell.mjs",
         "../../shared/js/money.mjs",
+        "../../shared/js/i18n-phrases.mjs",
+        "../../shared/js/text.mjs",
         "../../shared/js/dxf.mjs",
         "../../shared/js/model-3d.mjs",
         "../../shared/js/floorplan-build.mjs",
