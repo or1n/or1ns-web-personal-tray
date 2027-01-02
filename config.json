@@ -21,6 +21,7 @@
         "../../apps/finance",
         "../../apps/bookkeeping",
         "../../apps/documents",
+        "../../apps/work-floor",
         "../../shared/node",
         "../../shared/js/csv.mjs",
         "../../shared/js/i18n-app.mjs",
@@ -67,7 +68,8 @@
         "**/finance/js/ctx.mjs",
         "**/finance/js/format.mjs",
         "**/bookkeeping/js/**",
-        "**/documents/js/**"
+        "**/documents/js/**",
+        "**/work-floor/js/**"
       ],
       "pages": [
         {
@@ -109,6 +111,10 @@
         {
           "name": "Health",
           "url": "http://127.0.0.1:8780/health/"
+        },
+        {
+          "name": "Work floor",
+          "url": "http://127.0.0.1:8780/work-floor/"
         }
       ]
     }

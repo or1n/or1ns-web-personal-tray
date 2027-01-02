@@ -1,5 +1,5 @@
 // One port for every personal app: http://127.0.0.1:8780/
-//   /planner/  /resume/  /splitter/  /app-inventory/  /home-inventory/  /workshop/  /finance/  /bookkeeping/  /documents/  /health/   each app's own server code, mounted under its folder name.
+//   /planner/  /resume/  /splitter/  /app-inventory/  /home-inventory/  /workshop/  /finance/  /bookkeeping/  /documents/  /health/  /work-floor/   each app's own server code, mounted under its folder name.
 // The shared suite server (shared/node/suite-server.mjs) does the guard, script policy, write check, shared files and the log
 // (data/logs/personal-YYYY-MM-DD.jsonl, readable at /api/log); the same rules as the MSClassic hub.
 // Pages ask for "/api/..." without a prefix; the page they come from (the Referer, same origin only) says which app answers.
@@ -23,12 +23,15 @@ const APPS = [
   { prefix: "bookkeeping", file: "../../apps/bookkeeping/server.mjs" },
   { prefix: "documents", file: "../../apps/documents/server.mjs" },
   { prefix: "health", file: "../hub/server.mjs" },
+  { prefix: "work-floor", file: "../../apps/work-floor/server.mjs" },
 ];
 for (const a of APPS) Object.assign(a, await loadApp(a.prefix, () => import(a.file)), { refererApi: true });
 const planner = APPS[0].handler;
 
 const suite = createSuite({
   name: "personal", port: PORT, logDir: join(HERE, "..", "..", "data", "logs"), apps: APPS, home: "/planner/",
+  // open pages refresh themselves when a file under these folders changes or the server restarts
+  build: ["../../apps", "../hub", "../../shared/js", "../../shared/design", "../../mono-backoffice/apps/invoices"].map((d) => join(HERE, d)),
   // calendar subscriptions have no page, so no Referer: they belong to the planner
   fallback: (req, res) => {
     const p = req.url.split("?")[0];
